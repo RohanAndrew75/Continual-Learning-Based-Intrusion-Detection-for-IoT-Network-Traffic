@@ -1,0 +1,7 @@
+minimum_real_samples,eligible_attack_classes,rare_attack_classes,eligible_classes,rare_classes
+10,20,0,Analysis; Backdoor; Bot; Brute Force; DDoS; DoS; Exploits; Fuzzers; Generic; Infilteration; Reconnaissance; Shellcode; Theft; Worms; injection; mitm; password; ransomware; scanning; xss,
+20,20,0,Analysis; Backdoor; Bot; Brute Force; DDoS; DoS; Exploits; Fuzzers; Generic; Infilteration; Reconnaissance; Shellcode; Theft; Worms; injection; mitm; password; ransomware; scanning; xss,
+50,20,0,Analysis; Backdoor; Bot; Brute Force; DDoS; DoS; Exploits; Fuzzers; Generic; Infilteration; Reconnaissance; Shellcode; Theft; Worms; injection; mitm; password; ransomware; scanning; xss,
+100,20,0,Analysis; Backdoor; Bot; Brute Force; DDoS; DoS; Exploits; Fuzzers; Generic; Infilteration; Reconnaissance; Shellcode; Theft; Worms; injection; mitm; password; ransomware; scanning; xss,
+500,19,1,Analysis; Backdoor; Bot; Brute Force; DDoS; DoS; Exploits; Fuzzers; Generic; Infilteration; Reconnaissance; Shellcode; Theft; injection; mitm; password; ransomware; scanning; xss,Worms
+1000,19,1,Analysis; Backdoor; Bot; Brute Force; DDoS; DoS; Exploits; Fuzzers; Generic; Infilteration; Reconnaissance; Shellcode; Theft; injection; mitm; password; ransomware; scanning; xss,Worms

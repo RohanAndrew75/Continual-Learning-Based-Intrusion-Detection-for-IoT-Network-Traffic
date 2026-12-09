@@ -147,6 +147,7 @@ class MLPClassifierTorch:
     def save(self, path: str) -> None:
         torch.save({
             "state_dict": self.model.state_dict(),
+            "optimizer_state_dict": self.optimizer.state_dict(),
             "cfg": self.cfg.__dict__,
         }, path)
 
@@ -154,6 +155,8 @@ class MLPClassifierTorch:
         ckpt = torch.load(path, map_location=self.device)
         # Optional: verify shapes; for now we assume same architecture
         self.model.load_state_dict(ckpt["state_dict"])
+        if "optimizer_state_dict" in ckpt:
+            self.optimizer.load_state_dict(ckpt["optimizer_state_dict"])
 
     # ------------------------------- helpers ------------------------------------
     def _as_tensor(self, X: np.ndarray) -> torch.Tensor:

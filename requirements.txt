@@ -17,3 +17,7 @@ tqdm>=4.66
 
 # System / utility
 argparse
+
+#Streamlit Dashboard
+streamlit>=1.30,<2
+streamlit-autorefresh>=1.0.1

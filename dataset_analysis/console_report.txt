@@ -1,0 +1,76 @@
+NF-UQ-NIDS-V2 DATASET ANALYSIS
+================================================================================
+CSV: C:\Users\user\Desktop\Phase 2\nids_continual_learning\src\datasets\NF-UQ-NIDS-V2.csv
+Rows: 75,987,976
+Columns: 46
+Model feature candidates: 43
+Label column: Label
+Attack column: Attack
+Dataset column: Dataset
+
+BINARY DISTRIBUTION
+  1                         50,822,681 ( 66.883%)
+  0                         25,165,295 ( 33.117%)
+
+ATTACK DISTRIBUTION
+  Benign                         25,165,295 ( 33.117%)
+  DDoS                           21,748,351 ( 28.621%)
+  DoS                            17,875,585 ( 23.524%)
+  scanning                        3,781,419 (  4.976%)
+  Reconnaissance                  2,633,778 (  3.466%)
+  xss                             2,455,020 (  3.231%)
+  password                        1,153,323 (  1.518%)
+  injection                         684,897 (  0.901%)
+  Bot                               143,097 (  0.188%)
+  Brute Force                       123,982 (  0.163%)
+  Infilteration                     116,361 (  0.153%)
+  Exploits                           31,551 (  0.042%)
+  Fuzzers                            22,310 (  0.029%)
+  Backdoor                           18,978 (  0.025%)
+  Generic                            16,560 (  0.022%)
+  mitm                                7,723 (  0.010%)
+  ransomware                          3,425 (  0.005%)
+  Theft                               2,431 (  0.003%)
+  Analysis                            2,299 (  0.003%)
+  Shellcode                           1,427 (  0.002%)
+  Worms                                 164 (  0.000%)
+
+DATASET/SOURCE DISTRIBUTION
+  NF-BoT-IoT-v2                  37,763,497 ( 49.697%)
+  NF-CSE-CIC-IDS2018-v2          18,893,708 ( 24.864%)
+  NF-ToN-IoT-v2                  16,940,496 ( 22.294%)
+  NF-UNSW-NB15-v2                 2,390,275 (  3.146%)
+
+SPLIT FEASIBILITY GUIDE
+  Planning fractions: train=0.700, validation=0.100, test=0.200
+  Classes with an estimated zero-sized partition: (none)
+
+RARE-CLASS THRESHOLD GUIDE
+  >=   10: 20 eligible /  0 rare
+      rare: (none)
+  >=   20: 20 eligible /  0 rare
+      rare: (none)
+  >=   50: 20 eligible /  0 rare
+      rare: (none)
+  >=  100: 20 eligible /  0 rare
+      rare: (none)
+  >=  500: 19 eligible /  1 rare
+      rare: Worms
+  >= 1000: 19 eligible /  1 rare
+      rare: Worms
+
+No main-vs-rare threshold was imposed by this run.
+Choose the threshold only after reviewing the counts and split requirements.
+
+FEATURE DIAGNOSTICS
+  Constant-feature candidates: (none)
+  Exact duplicate check: not requested (use --check_duplicates if needed)
+
+Outputs:
+  analysis_summary.json
+  attack_distribution.csv
+  binary_distribution.csv
+  dataset_source_distribution.csv
+  feature_summary.csv
+  rare_class_candidates.csv
+  split_feasibility.csv

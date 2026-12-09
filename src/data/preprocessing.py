@@ -79,7 +79,13 @@ def pass1_scan(
                 label_counts[str(k)] += int(c)
 
             # numeric coercion
-            X = chunk.drop(columns=[class_col])
+            drop_cols = [class_col]
+
+            for col in ["Label", "Dataset"]:
+                if col in chunk.columns and col not in drop_cols:
+                    drop_cols.append(col)
+
+            X = chunk.drop(columns=drop_cols)
             X = safe_numeric(X)
             X.replace([np.inf, -np.inf], np.nan, inplace=True)
 

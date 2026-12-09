@@ -214,9 +214,17 @@ class PPOAgent:
     def save(self, path: str):
         torch.save({
             "policy": self.policy.state_dict(),
+            "opt_actor": self.opt_actor.state_dict(),
+            "opt_critic": self.opt_critic.state_dict(),
             "cfg": self.cfg.__dict__,
         }, path)
 
     def load(self, path: str, map_location: Optional[str] = None):
-        ckpt = torch.load(path, map_location=map_location or get_device())
+        # This checkpoint is produced locally by save() and includes cfg.nvec as a NumPy array.
+        # PyTorch 2.6's weights-only default cannot deserialize that configuration.
+        ckpt = torch.load(path, map_location=map_location or get_device(), weights_only=False)
         self.policy.load_state_dict(ckpt["policy"])
+        if "opt_actor" in ckpt:
+            self.opt_actor.load_state_dict(ckpt["opt_actor"])
+        if "opt_critic" in ckpt:
+            self.opt_critic.load_state_dict(ckpt["opt_critic"])

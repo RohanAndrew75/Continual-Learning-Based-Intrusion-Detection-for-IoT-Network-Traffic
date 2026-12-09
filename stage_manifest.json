@@ -1,0 +1,811 @@
+{
+  "protocol": "sliding_window_train__cumulative_evaluation",
+  "preprocessed_dir": "C:\\Users\\user\\Desktop\\Phase 2\\nids_continual_learning\\preprocessed",
+  "benign_class": "Benign",
+  "attack_order": [
+    "scanning",
+    "Reconnaissance",
+    "Brute Force",
+    "password",
+    "Bot",
+    "DoS",
+    "DDoS",
+    "Fuzzers",
+    "Exploits",
+    "Backdoor",
+    "injection",
+    "xss",
+    "Generic",
+    "mitm",
+    "ransomware",
+    "Shellcode",
+    "Analysis",
+    "Theft",
+    "Worms"
+  ],
+  "train_cap_per_class": null,
+  "test_cap_per_class": null,
+  "name_to_source_label": {
+    "Analysis": 0,
+    "Backdoor": 1,
+    "Benign": 2,
+    "Bot": 3,
+    "Brute Force": 4,
+    "DDoS": 5,
+    "DoS": 6,
+    "Exploits": 7,
+    "Fuzzers": 8,
+    "Generic": 9,
+    "Infilteration": 10,
+    "Reconnaissance": 11,
+    "Shellcode": 12,
+    "Theft": 13,
+    "Worms": 14,
+    "injection": 15,
+    "mitm": 16,
+    "password": 17,
+    "ransomware": 18,
+    "scanning": 19,
+    "xss": 20
+  },
+  "stages": [
+    {
+      "index": 1,
+      "new_attack": "scanning",
+      "train_classes": [
+        "Benign",
+        "scanning"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning"
+      ],
+      "train_ids": [
+        2,
+        19
+      ],
+      "evaluation_ids": [
+        2,
+        19
+      ]
+    },
+    {
+      "index": 2,
+      "new_attack": "Reconnaissance",
+      "train_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance"
+      ],
+      "train_ids": [
+        2,
+        19,
+        11
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11
+      ]
+    },
+    {
+      "index": 3,
+      "new_attack": "Brute Force",
+      "train_classes": [
+        "Benign",
+        "Reconnaissance",
+        "Brute Force"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force"
+      ],
+      "train_ids": [
+        2,
+        11,
+        4
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4
+      ]
+    },
+    {
+      "index": 4,
+      "new_attack": "password",
+      "train_classes": [
+        "Benign",
+        "Brute Force",
+        "password"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password"
+      ],
+      "train_ids": [
+        2,
+        4,
+        17
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17
+      ]
+    },
+    {
+      "index": 5,
+      "new_attack": "Bot",
+      "train_classes": [
+        "Benign",
+        "password",
+        "Bot"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password",
+        "Bot"
+      ],
+      "train_ids": [
+        2,
+        17,
+        3
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17,
+        3
+      ]
+    },
+    {
+      "index": 6,
+      "new_attack": "DoS",
+      "train_classes": [
+        "Benign",
+        "Bot",
+        "DoS"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password",
+        "Bot",
+        "DoS"
+      ],
+      "train_ids": [
+        2,
+        3,
+        6
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17,
+        3,
+        6
+      ]
+    },
+    {
+      "index": 7,
+      "new_attack": "DDoS",
+      "train_classes": [
+        "Benign",
+        "DoS",
+        "DDoS"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password",
+        "Bot",
+        "DoS",
+        "DDoS"
+      ],
+      "train_ids": [
+        2,
+        6,
+        5
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17,
+        3,
+        6,
+        5
+      ]
+    },
+    {
+      "index": 8,
+      "new_attack": "Fuzzers",
+      "train_classes": [
+        "Benign",
+        "DDoS",
+        "Fuzzers"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password",
+        "Bot",
+        "DoS",
+        "DDoS",
+        "Fuzzers"
+      ],
+      "train_ids": [
+        2,
+        5,
+        8
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17,
+        3,
+        6,
+        5,
+        8
+      ]
+    },
+    {
+      "index": 9,
+      "new_attack": "Exploits",
+      "train_classes": [
+        "Benign",
+        "Fuzzers",
+        "Exploits"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password",
+        "Bot",
+        "DoS",
+        "DDoS",
+        "Fuzzers",
+        "Exploits"
+      ],
+      "train_ids": [
+        2,
+        8,
+        7
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17,
+        3,
+        6,
+        5,
+        8,
+        7
+      ]
+    },
+    {
+      "index": 10,
+      "new_attack": "Backdoor",
+      "train_classes": [
+        "Benign",
+        "Exploits",
+        "Backdoor"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password",
+        "Bot",
+        "DoS",
+        "DDoS",
+        "Fuzzers",
+        "Exploits",
+        "Backdoor"
+      ],
+      "train_ids": [
+        2,
+        7,
+        1
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17,
+        3,
+        6,
+        5,
+        8,
+        7,
+        1
+      ]
+    },
+    {
+      "index": 11,
+      "new_attack": "injection",
+      "train_classes": [
+        "Benign",
+        "Backdoor",
+        "injection"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password",
+        "Bot",
+        "DoS",
+        "DDoS",
+        "Fuzzers",
+        "Exploits",
+        "Backdoor",
+        "injection"
+      ],
+      "train_ids": [
+        2,
+        1,
+        15
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17,
+        3,
+        6,
+        5,
+        8,
+        7,
+        1,
+        15
+      ]
+    },
+    {
+      "index": 12,
+      "new_attack": "xss",
+      "train_classes": [
+        "Benign",
+        "injection",
+        "xss"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password",
+        "Bot",
+        "DoS",
+        "DDoS",
+        "Fuzzers",
+        "Exploits",
+        "Backdoor",
+        "injection",
+        "xss"
+      ],
+      "train_ids": [
+        2,
+        15,
+        20
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17,
+        3,
+        6,
+        5,
+        8,
+        7,
+        1,
+        15,
+        20
+      ]
+    },
+    {
+      "index": 13,
+      "new_attack": "Generic",
+      "train_classes": [
+        "Benign",
+        "xss",
+        "Generic"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password",
+        "Bot",
+        "DoS",
+        "DDoS",
+        "Fuzzers",
+        "Exploits",
+        "Backdoor",
+        "injection",
+        "xss",
+        "Generic"
+      ],
+      "train_ids": [
+        2,
+        20,
+        9
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17,
+        3,
+        6,
+        5,
+        8,
+        7,
+        1,
+        15,
+        20,
+        9
+      ]
+    },
+    {
+      "index": 14,
+      "new_attack": "mitm",
+      "train_classes": [
+        "Benign",
+        "Generic",
+        "mitm"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password",
+        "Bot",
+        "DoS",
+        "DDoS",
+        "Fuzzers",
+        "Exploits",
+        "Backdoor",
+        "injection",
+        "xss",
+        "Generic",
+        "mitm"
+      ],
+      "train_ids": [
+        2,
+        9,
+        16
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17,
+        3,
+        6,
+        5,
+        8,
+        7,
+        1,
+        15,
+        20,
+        9,
+        16
+      ]
+    },
+    {
+      "index": 15,
+      "new_attack": "ransomware",
+      "train_classes": [
+        "Benign",
+        "mitm",
+        "ransomware"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password",
+        "Bot",
+        "DoS",
+        "DDoS",
+        "Fuzzers",
+        "Exploits",
+        "Backdoor",
+        "injection",
+        "xss",
+        "Generic",
+        "mitm",
+        "ransomware"
+      ],
+      "train_ids": [
+        2,
+        16,
+        18
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17,
+        3,
+        6,
+        5,
+        8,
+        7,
+        1,
+        15,
+        20,
+        9,
+        16,
+        18
+      ]
+    },
+    {
+      "index": 16,
+      "new_attack": "Shellcode",
+      "train_classes": [
+        "Benign",
+        "ransomware",
+        "Shellcode"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password",
+        "Bot",
+        "DoS",
+        "DDoS",
+        "Fuzzers",
+        "Exploits",
+        "Backdoor",
+        "injection",
+        "xss",
+        "Generic",
+        "mitm",
+        "ransomware",
+        "Shellcode"
+      ],
+      "train_ids": [
+        2,
+        18,
+        12
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17,
+        3,
+        6,
+        5,
+        8,
+        7,
+        1,
+        15,
+        20,
+        9,
+        16,
+        18,
+        12
+      ]
+    },
+    {
+      "index": 17,
+      "new_attack": "Analysis",
+      "train_classes": [
+        "Benign",
+        "Shellcode",
+        "Analysis"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password",
+        "Bot",
+        "DoS",
+        "DDoS",
+        "Fuzzers",
+        "Exploits",
+        "Backdoor",
+        "injection",
+        "xss",
+        "Generic",
+        "mitm",
+        "ransomware",
+        "Shellcode",
+        "Analysis"
+      ],
+      "train_ids": [
+        2,
+        12,
+        0
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17,
+        3,
+        6,
+        5,
+        8,
+        7,
+        1,
+        15,
+        20,
+        9,
+        16,
+        18,
+        12,
+        0
+      ]
+    },
+    {
+      "index": 18,
+      "new_attack": "Theft",
+      "train_classes": [
+        "Benign",
+        "Analysis",
+        "Theft"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password",
+        "Bot",
+        "DoS",
+        "DDoS",
+        "Fuzzers",
+        "Exploits",
+        "Backdoor",
+        "injection",
+        "xss",
+        "Generic",
+        "mitm",
+        "ransomware",
+        "Shellcode",
+        "Analysis",
+        "Theft"
+      ],
+      "train_ids": [
+        2,
+        0,
+        13
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17,
+        3,
+        6,
+        5,
+        8,
+        7,
+        1,
+        15,
+        20,
+        9,
+        16,
+        18,
+        12,
+        0,
+        13
+      ]
+    },
+    {
+      "index": 19,
+      "new_attack": "Worms",
+      "train_classes": [
+        "Benign",
+        "Theft",
+        "Worms"
+      ],
+      "evaluation_classes": [
+        "Benign",
+        "scanning",
+        "Reconnaissance",
+        "Brute Force",
+        "password",
+        "Bot",
+        "DoS",
+        "DDoS",
+        "Fuzzers",
+        "Exploits",
+        "Backdoor",
+        "injection",
+        "xss",
+        "Generic",
+        "mitm",
+        "ransomware",
+        "Shellcode",
+        "Analysis",
+        "Theft",
+        "Worms"
+      ],
+      "train_ids": [
+        2,
+        13,
+        14
+      ],
+      "evaluation_ids": [
+        2,
+        19,
+        11,
+        4,
+        17,
+        3,
+        6,
+        5,
+        8,
+        7,
+        1,
+        15,
+        20,
+        9,
+        16,
+        18,
+        12,
+        0,
+        13,
+        14
+      ]
+    }
+  ]
+}

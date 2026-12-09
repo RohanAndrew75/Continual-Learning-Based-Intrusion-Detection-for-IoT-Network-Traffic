@@ -1,0 +1,23 @@
+{
+  "Analysis": "Analysis",
+  "Backdoor": "Backdoor",
+  "Benign": "Benign",
+  "Bot": "Bot",
+  "Brute Force": "Brute Force",
+  "DDoS": "DDoS",
+  "DoS": "DoS",
+  "Exploits": "Exploits",
+  "Fuzzers": "Fuzzers",
+  "Generic": "Generic",
+  "Infilteration": "Infilteration",
+  "Reconnaissance": "Reconnaissance",
+  "Shellcode": "Shellcode",
+  "Theft": "Theft",
+  "Worms": "Worms",
+  "injection": "injection",
+  "mitm": "mitm",
+  "password": "password",
+  "ransomware": "ransomware",
+  "scanning": "scanning",
+  "xss": "xss"
+}

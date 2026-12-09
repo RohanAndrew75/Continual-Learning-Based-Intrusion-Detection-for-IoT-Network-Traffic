@@ -1,5 +1,6 @@
 # Virtual environments
 venv/
+.venv/
 .env/
 
 # Python caches
@@ -7,11 +8,17 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
+.pytest_cache/
 
 # Data & generated artifacts
 datasets/
+src/datasets/
 preprocessed/
 outputs/
+
+# Generated arrays
+*.npz
+*.npy
 
 # Logs & checkpoints
 *.log
