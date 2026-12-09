@@ -1,4 +1,4 @@
-# Continual Learning NIDS (NF_UQ_NIDS_V2)
+# Continual Learning-based Intrusion Detection for IoT Network Traffic
 
 This project implements a **continual learning framework** for Network Intrusion Detection Systems (NIDS) using **Reinforcement Learning (RL)** with **PPO**, a **Conditional GAN (CGAN)**, and an **incremental MLP classifier**.
 
