@@ -6,8 +6,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import streamlit as st
-ROOT=Path(__file__).resolve().parent; sys.path.insert(0,str(ROOT))
-from analysis.feature_analysis_utils import bounded_stratified_sample, high_correlation_pairs, load_top30, numeric_frame
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from analysis.feature_analysis_utils import (
+    bounded_stratified_sample,
+    high_correlation_pairs,
+    load_top30,
+    numeric_frame
+)
 
 def style(): plt.rcParams.update({"axes.facecolor":"#0d1b2b","figure.facecolor":"#0d1b2b","axes.labelcolor":"#dce8f4","xtick.color":"#b8cad9","ytick.color":"#b8cad9","text.color":"#eaf6ff"})
 def main():

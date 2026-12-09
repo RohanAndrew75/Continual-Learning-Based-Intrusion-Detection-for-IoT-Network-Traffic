@@ -32,14 +32,14 @@ from typing import Dict, Iterable, Optional
 import numpy as np
 import pandas as pd
 
-
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_TARGETS = {"label", "attack", "dataset"}
 
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Analyze NF-UQ-NIDS-V2 without modifying it.")
-    p.add_argument("csv_path", type=Path, help="Path to NF-UQ-NIDS-v2.csv")
-    p.add_argument("--output_dir", type=Path, default=Path("dataset_analysis"))
+    p.add_argument("csv_path",type=Path,nargs="?",default=PROJECT_ROOT / "src" / "datasets" / "NF-UQ-NIDS-V2.csv", help="Path to NF-UQ-NIDS-V2.csv")
+    p.add_argument("--output_dir", type=Path, default=PROJECT_ROOT / "dataset_analysis", help="Directory for generated analysis reports")
     p.add_argument("--chunksize", type=int, default=200_000)
     p.add_argument(
         "--main_min_samples",
