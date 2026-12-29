@@ -32,6 +32,7 @@ On macOS or Linux, activate the environment with `source .venv/bin/activate`.
 ## Dataset and preprocessing
 
 The NF-UQ-NIDS-V2 source data are not included in this repository. Obtain the CSV locally and supply its path when preprocessing. The Phase 2 multi-class label column is `Attack`.
+Dataset link: https://www.kaggle.com/datasets/aryashah2k/nfuqnidsv2-network-intrusion-detection-dataset
 
 From the repository root, run:
 
