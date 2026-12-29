@@ -331,15 +331,109 @@ def monitor():
         st.caption("Automatic refresh is unavailable until the dashboard dependencies are installed; use Refresh now.")
 
 
+PRIMARY_CHART_FILES = {
+    "ppo": ("ppo_episode_returns.csv", ["episode", "episodic_return"]),
+    "heldout": ("heldout_metrics.csv", ["stage", "accuracy", "macro_f1"]),
+    "stage": ("stage_metrics.csv", ["stage", "macro_f1", "fpr"]),
+}
+
+
+def _primary_metric_files(filename: str) -> list[Path]:
+    """Find named primary-run metrics while excluding all synthetic demo outputs."""
+    output_root = ROOT / "outputs"
+    if not output_root.is_dir():
+        return []
+    return sorted(
+        (path for path in output_root.rglob(filename)
+         if path.is_file() and "stage19_synthetic_demo" not in {part.lower() for part in path.parts}),
+        key=lambda path: path.stat().st_mtime,
+        reverse=True,
+    )
+
+
+def _load_metric_csv(key: str) -> tuple[pd.DataFrame | None, str | None]:
+    filename, required = PRIMARY_CHART_FILES[key]
+    paths = _primary_metric_files(filename)
+    if not paths:
+        return None, f"Missing primary experiment data: add `{filename}` under the primary run's `outputs/<run>/` folder."
+    if len(paths) > 1:
+        selected = st.selectbox(
+            f"Select primary run file — {filename}",
+            options=paths,
+            format_func=lambda path: str(path.relative_to(ROOT)),
+            key=f"primary_data_{key}",
+        )
+    else:
+        selected = paths[0]
+    try:
+        frame = pd.read_csv(selected)
+    except (OSError, pd.errors.ParserError, UnicodeDecodeError) as exc:
+        return None, f"Could not read `{selected.relative_to(ROOT)}`: {exc}"
+    missing = [column for column in required if column not in frame.columns]
+    if missing:
+        return None, f"`{selected.relative_to(ROOT)}` is missing required column(s): {', '.join(missing)}."
+    if frame.empty:
+        return None, f"`{selected.relative_to(ROOT)}` contains no metric rows yet."
+    return frame, None
+
+
 def results():
     st.title("Results & Evaluation")
-    st.info("Results remain pipeline-defined. No metrics are fabricated or parsed from unverified formats.")
-    files = [path for pattern in ("*.json", "*.csv", "*.png", "*.pdf") for path in ROOT.rglob(pattern) if ".venv" not in path.parts and path.name not in {"stage_manifest.json", "top_30_features.json"}][:500]
-    if files:
-        st.dataframe([{"File": str(path.relative_to(ROOT)), "Size (KB)": round(path.stat().st_size / 1024, 1), "Modified": datetime.fromtimestamp(path.stat().st_mtime)} for path in files], hide_index=True, use_container_width=True)
+    st.caption("Primary 19-stage continual-learning experiment. Stage 19 CGAN synthetic inference reports are excluded from every chart below.")
+
+    ppo, error = _load_metric_csv("ppo")
+    st.subheader("A. PPO Episodic Return")
+    if error:
+        st.info(error)
     else:
-        st.caption("No candidate result files found.")
-    st.caption("TODO: stage metrics, confusion matrices, and forgetting measures await a confirmed saved schema.")
+        ppo = ppo.copy()
+        ppo["episode"] = pd.to_numeric(ppo["episode"], errors="coerce")
+        ppo["episodic_return"] = pd.to_numeric(ppo["episodic_return"], errors="coerce")
+        ppo = ppo.dropna(subset=["episode", "episodic_return"]).sort_values("episode")
+        if ppo.empty:
+            st.info("No numeric episode and episodic_return values were found in the primary PPO log.")
+        else:
+            st.line_chart(ppo, x="episode", y="episodic_return", x_label="Episode", y_label="Episodic return")
+
+    heldout, error = _load_metric_csv("heldout")
+    st.subheader("B. Held-out Accuracy and Macro-F1")
+    if error:
+        st.info(error)
+    else:
+        heldout = heldout.copy()
+        for column in ("stage", "accuracy", "macro_f1"):
+            heldout[column] = pd.to_numeric(heldout[column], errors="coerce")
+        heldout = heldout.dropna(subset=["stage", "accuracy", "macro_f1"]).sort_values("stage")
+        if heldout.empty:
+            st.info("No numeric stage, accuracy and macro_f1 values were found in the held-out metrics.")
+        else:
+            st.line_chart(heldout, x="stage", y=["accuracy", "macro_f1"], x_label="Continual-learning stage", y_label="Score (0–1)")
+
+    stage, error = _load_metric_csv("stage")
+    st.subheader("C. Stage-wise Macro-F1 and False Positive Rate")
+    if error:
+        st.info(error)
+    else:
+        stage = stage.copy()
+        for column in ("stage", "macro_f1", "fpr"):
+            stage[column] = pd.to_numeric(stage[column], errors="coerce")
+        stage = stage.dropna(subset=["stage", "macro_f1", "fpr"]).sort_values("stage")
+        if stage.empty:
+            st.info("No numeric stage, macro_f1 and fpr values were found in the stage metrics.")
+        else:
+            st.line_chart(stage, x="stage", y=["macro_f1", "fpr"], x_label="Continual-learning stage", y_label="Score / rate (0–1)")
+
+    st.caption("Expected CSV formats are documented in the dashboard's missing-data messages and in the setup notes below.")
+    with st.expander("Primary experiment chart data format"):
+        st.markdown("""
+Place these CSVs in the primary run folder, for example `outputs/<run-name>/`. Values for accuracy, F1 and FPR must be fractions from 0 to 1. The dashboard selects among multiple matching runs and validates each file's columns.
+
+- `ppo_episode_returns.csv`: `episode,episodic_return` (one row per PPO episode).
+- `heldout_metrics.csv`: `stage,accuracy,macro_f1` (one row per continual-learning stage, evaluated on the held-out real test set).
+- `stage_metrics.csv`: `stage,macro_f1,fpr` (one row per stage; FPR is false positives divided by actual negatives).
+
+These names are the dashboard's explicit primary-run input contract. They must be exported from the 19-stage experiment itself; the `outputs/stage19_synthetic_demo/` tree is always ignored.
+""")
 
 
 def _resolve_local_path(raw_path: str) -> Path:
@@ -605,7 +699,40 @@ def demo():
         st.image(cm_png, caption="Stage 19 MLP Confusion Matrix on CGAN-Generated Synthetic Traffic")
 
     st.markdown("#### Classification Report")
-    st.code(format_classification_report_percentages(report["classification_report_text"]), language="text")
+    st.caption("Synthetic inference report only. Numeric columns are displayed in aligned table columns.")
+    report_classes = pd.DataFrame(report["per_class_metrics"])
+    report_classes = report_classes[~report_classes["is_benign"].astype(bool)].copy()
+    report_classes = report_classes.sort_values("local_class_id")
+    report_table = pd.DataFrame({
+        "Class": report_classes["class_name"],
+        "Precision": report_classes["precision"],
+        "Recall": report_classes["recall"],
+        "F1-score": report_classes["f1_score"],
+        "Support": report_classes["synthetic_support"],
+    })
+    support_total = int(report_classes["synthetic_support"].sum())
+    if support_total:
+        weighted_precision = float((report_classes["precision"] * report_classes["synthetic_support"]).sum() / support_total)
+        weighted_recall = float((report_classes["recall"] * report_classes["synthetic_support"]).sum() / support_total)
+    else:
+        weighted_precision = weighted_recall = 0.0
+    summary_rows = pd.DataFrame([
+        {"Class": "micro avg", "Precision": sm["accuracy"], "Recall": sm["accuracy"], "F1-score": sm["accuracy"], "Support": support_total},
+        {"Class": "macro avg", "Precision": sm["macro_precision_19_attacks"], "Recall": sm["macro_recall_19_attacks"], "F1-score": sm["macro_f1_19_attacks"], "Support": support_total},
+        {"Class": "weighted avg", "Precision": weighted_precision, "Recall": weighted_recall, "F1-score": sm["weighted_f1_19_attacks"], "Support": support_total},
+    ])
+    report_table = pd.concat([report_table, summary_rows], ignore_index=True)
+    st.dataframe(
+        report_table,
+        hide_index=True,
+        use_container_width=True,
+        column_config={
+            "Precision": st.column_config.NumberColumn(format="percent"),
+            "Recall": st.column_config.NumberColumn(format="percent"),
+            "F1-score": st.column_config.NumberColumn(format="percent"),
+            "Support": st.column_config.NumberColumn(format="%d"),
+        },
+    )
 
 
 def main():
